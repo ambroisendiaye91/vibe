@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Galerie de Produits</title>
+  <style>
+    :root {
+  --bg-light: #f4f4f4;
+  --bg-dark: #121212;
+  --card-light: #ffffff;
+  --card-dark: #1f1f1f;
+  --text-light: #000;
+  --text-dark: #fff;
+  --accent: #4f46e5;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  transition: background 0.5s, color 0.5s;
+}
+
+body.light {
+  background: var(--bg-light);
+  color: var(--text-light);
+}
+
+body.dark {
+  background: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+button {
+  padding: 10px 15px;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  background: var(--accent);
+  color: white;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 40px;
+}
+
+.card {
+  background: var(--card-light);
+  padding: 15px;
+  border-radius: 10px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+body.dark .card {
+  background: var(--card-dark);
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+  transition: transform 0.4s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+/* Animation fade-in */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fade 0.8s forwards;
+}
+
+@keyframes fade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+  </style>
+</head>
+<body class="light">
+
+  <header>
+    <h1>Galerie de Produits</h1>
+    <button id="themeToggle">🌙 Mode sombre</button>
+  </header>
+
+  <section class="gallery">
+    <div class="card fade-in">
+      <img src="https://via.placeholder.com/300" alt="Produit 1">
+      <h2>Produit 1</h2>
+      <p>Description courte du produit.</p>
+    </div>
+
+    <div class="card fade-in">
+      <img src="https://via.placeholder.com/300" alt="Produit 2">
+      <h2>Produit 2</h2>
+      <p>Description courte du produit.</p>
+    </div>
+
+    <div class="card fade-in">
+      <img src="https://via.placeholder.com/300" alt="Produit 3">
+      <h2>Produit 3</h2>
+      <p>Description courte du produit.</p>
+    </div>
+  </section>
+
+  <script>
+    const toggleBtn = document.getElementById("themeToggle");
+const body = document.body;
+
+toggleBtn.addEventListener("click", () => {
+  body.classList.toggle("dark");
+  body.classList.toggle("light");
+
+  toggleBtn.textContent = body.classList.contains("dark")
+    ? "☀️ Mode clair"
+    : "🌙 Mode sombre";
+});
+
+  </script>
+</body>
+</html>
